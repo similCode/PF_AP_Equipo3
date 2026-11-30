@@ -9,7 +9,7 @@ para Chapel; B no usa hilos). Las tres implementaciones se corrieron una tras ot
 nunca en paralelo, con el script `resultados_equipo/correr_benchmarks.sh`. Los
 CSV y logs crudos están en `resultados_equipo/`.
 
-| Máquina | Intel Core i7-8650U (1.9 GHz, portátil), 8 GB, WSL2 (Linux 6.18) |
+| Máquina | Intel Core i7-8650U (1.9 GHz, portátil), 16 GB, WSL2 (Linux 6.18) |
 |---|---|
 | Compiladores | Chapel 2.10.0 (LLVM 18) con `--fast` / `mason build --release`; clang++ 18.1.3 con `-O3 -march=native -ffp-contract=off` |
 | Dataset | `docs/dataset3a.csv` (961 filas, 2 variables) |
@@ -127,19 +127,30 @@ imprime las constantes con `%.6g`, que no se puede releer exacto, así que el mo
 Se generaron 10,000 árboles *full* por profundidad. La generación no se cronometra.
 Cada implementación usa su propio arnés de medición:
 
-* **A:** 5 repeticiones de 5,000 cruzas entre pares disjuntos; se reporta la media.
-* **B y C:** 10,000 cruzas entre pares consecutivos, una repetición.
+* **A:** 5 repeticiones de 5,000 cruzas entre pares disjuntos (cada árbol participa
+  una vez). Se reporta la media y la desviación estándar entre repeticiones.
+* **B y C:** 10,000 cruzas entre pares consecutivos por repetición, 5 repeticiones
+  con semillas de 42 a 46. Se reporta la media y la desviación estándar entre
+  repeticiones.
 
-El tiempo incluye clonar o armar los dos hijos (y, en B y C, liberarlos). Las cifras
-están en microsegundos por cruza.
+El tiempo incluye clonar o armar los dos hijos (y, en B y C, liberarlos). Las tres
+series se midieron una tras otra en la misma sesión (`resultados_equipo/cruza_reps/`).
+Las cifras están en microsegundos por cruza, media ± desviación estándar.
 
-| Profundidad | Nodos por árbol (media) | A (µs) | B (µs) | C (µs) | A / C | B / C |
-|---|---|---|---|---|---|---|
-| 7 | 136 | 15.51 | **7.64** | 8.63 | 1.8× | 0.9× |
-| 9 | 444 | 54.42 | 20.38 | **11.78** | 4.6× | 1.7× |
-| 10 | 797 | 110.31 | 47.76 | **13.49** | 8.2× | 3.5× |
-| 12 | 2,596 | 321.46 | 137.95 | **28.10** | 11.4× | 4.9× |
-| 15 | 15,100 | 1,988.62 | 1,483.10 | **285.27** | 7.0× | 5.2× |
+| Profundidad | Nodos por árbol (media) | A (µs) | B (µs) | C (µs) | A / B | A / C | B / C |
+|---|---|---|---|---|---|---|---|
+| 7 | 136 | 7.80 ± 0.20 | **3.63** ± 0.79 | 4.19 ± 0.31 | 2.1× | 1.9× | 0.9× |
+| 9 | 444 | 25.21 ± 0.81 | 11.87 ± 2.31 | **6.06** ± 0.87 | 2.1× | 4.2× | 2.0× |
+| 10 | 797 | 49.13 ± 3.54 | 22.51 ± 6.40 | **7.24** ± 1.09 | 2.2× | 6.8× | 3.1× |
+| 12 | 2,596 | 177.05 ± 23.53 | 111.48 ± 43.29 | **15.96** ± 1.26 | 1.6× | 11.1× | 7.0× |
+| 15 | 15,100 | 1,083.35 ± 130.09 | 888.36 ± 228.54 | **91.30** ± 7.69 | 1.2× | 11.9× | 9.7× |
+
+Una primera corrida de una sola repetición (`resultados_equipo/B_cruza.log`,
+`C_cruza.csv` y `A_results/bench_crossover.csv`) salió entre 1.2 y 3.1 veces más
+lenta en las tres implementaciones. En esa corrida la portátil estaba en un estado de
+menor rendimiento (temperatura o modo de energía). Por eso se repitió la medición con
+5 repeticiones para las tres, en condiciones iguales; el orden relativo de las tres
+implementaciones no cambió.
 
 ## 4. Benchmark 2 — GP completo
 
@@ -172,17 +183,19 @@ es la comparación más estable.
 ## 5. Conclusiones: efecto del lenguaje y de la representación
 
 1. **La representación pesa más que el lenguaje.** A y C están escritas en el mismo
-   lenguaje y con el mismo compilador. Aun así, C cruza entre 1.8× (profundidad 7) y 11× (profundidad 12)
-   más rápido que A; la ventaja crece con el tamaño de los árboles. Copiar un tramo
-   contiguo de un arreglo es un `memcpy` amigable con la caché. Clonar un árbol de
-   objetos implica una asignación y una persecución de puntero por nodo.
+   lenguaje y con el mismo compilador. Aun así, C cruza entre 1.9× (profundidad 7) y
+   12× (profundidad 15) más rápido que A, y la ventaja crece con el tamaño de los
+   árboles. Copiar un tramo contiguo de un arreglo es un `memcpy` amigable con la
+   caché. Clonar un árbol de objetos implica una asignación y una persecución de
+   puntero por nodo.
 2. **El bajo nivel ayuda, pero no supera a una mejor representación.** B, con un pool
-   y nodos de 24 bytes, cruza entre 2.0× y 2.7× más rápido que A hasta profundidad 12
-   (1.3× en profundidad 15), lo que muestra la ganancia
-   de C++ con control de memoria frente a objetos de Chapel. Pero desde profundidad 9
-   B es entre 1.7× y 5× más lento que C: sigue recorriendo nodos enlazados, aunque
-   evite el `malloc`. Solo en árboles pequeños (profundidad 7) B le gana a C, porque
-   ahí pesa más el costo fijo de cada cruza que la copia de nodos.
+   y nodos de 24 bytes, cruza 2.1–2.2× más rápido que A hasta profundidad 10, y
+   1.2–1.6× en las profundidades grandes. Eso muestra la ganancia de C++ con control
+   de memoria frente a objetos de Chapel. Pero desde profundidad 9 B es entre 2× y
+   10× más lento que C: sigue recorriendo nodos enlazados, aunque evite el `malloc`.
+   Solo en árboles pequeños (profundidad 7) B empata o supera ligeramente a C, porque
+   ahí pesa más el costo fijo de cada cruza que la copia de nodos. B es también la más
+   variable entre repeticiones (hasta ±39% en profundidad 12).
 3. **En el GP completo domina la evaluación del MSE, no la cruza.** B y C quedan
    parejos en la suma de corridas (717 s y 778 s), y ambos tardan menos de la mitad
    que A (1,619 s). B compensa su cruza más lenta con un evaluador más elaborado:
@@ -195,9 +208,11 @@ es la comparación más estable.
 
 **Limitaciones.**
 
-* La máquina es una portátil bajo WSL2, y los tiempos de A son 1.6–2× mayores que los
-  que A midió en otro equipo (`A_Leandro/results/`).
+* La máquina es una portátil bajo WSL2 cuyo rendimiento varía con su estado. Las 27
+  corridas del GP se hicieron en la misma sesión que la primera corrida de cruza, la
+  más lenta. Por eso sus tiempos absolutos están inflados: A tardó 1.6–2× más que en
+  `A_Leandro/results/`, con los mismos mejores MSE. Las tres implementaciones se
+  corrieron en esa misma ventana, y A al final.
 * En el GP solo hay 3 semillas por profundidad.
-* B y C midieron una sola repetición del benchmark de cruza.
 * B no exporta la expresión de su mejor individuo del GP, así que esos tres MSE no
   se verificaron externamente.

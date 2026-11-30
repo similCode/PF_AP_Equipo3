@@ -1,0 +1,8 @@
+Benchmark de cruce: 10000 árboles llenos, 10000 cruces por profundidad
+profundidad | tamaño medio | secuencial: total (s)  µs/cruce | paralelo: total (s)  µs/cruce
+          7 |        136.5 |               0.0379      3.79 |             0.0405      4.05   (control 170 170)
+          9 |        444.9 |               0.0524      5.24 |             0.0513      5.13   (control 18 18)
+         10 |        801.7 |               0.0641      6.41 |             0.0666      6.66   (control 690 690)
+         12 |       2606.3 |               0.1787     17.87 |             0.1974     19.74   (control 262 262)
+         15 |      15172.7 |               0.9320     93.20 |             2.6377    263.77   (control 880 880)
+escrito C_s45.csv

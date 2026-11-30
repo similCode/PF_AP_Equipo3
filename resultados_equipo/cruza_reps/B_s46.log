@@ -1,0 +1,7 @@
+10000 arboles full por profundidad, 10000 cruces
+depth  time(s)      us/crossover   nodos totales 
+7      0.0304       3.043          1355365       
+9      0.1032       10.321         4457239       
+10     0.2006       20.058         8017313       
+12     1.2455       124.550        26145313      
+15     6.8531       685.306        151957427     
