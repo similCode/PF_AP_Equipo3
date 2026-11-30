@@ -1,0 +1,18 @@
+# Material privado del curso (calificaciones y nombres de otros alumnos)
+docs/correos.txt
+docs/*.pdf
+**/docs/correos.txt
+**/docs/*.pdf
+*:Zone.Identifier
+
+# Artefactos de compilación
+target/
+build/
+*.o
+*.exe
+B_Miguel/gp
+B_Miguel/tests
+C_George/parteC/main_c
+C_George/parteC/tests_parte[0-9]
+C_George/parteC/tests_formato
+__pycache__/
