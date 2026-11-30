@@ -1,0 +1,6 @@
+Dataset: 961 filas, 2 variable(s)
+pop=5000 gens=50 seed=44
+depth  runtime(s)   best MSE      
+7      8.532        0.287023876   
+9      45.464       0.293495432   
+12     278.307      0.450268759   

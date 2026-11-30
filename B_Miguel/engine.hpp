@@ -11,8 +11,9 @@
 #include <vector>
 #include "evaluator.hpp"
 #include "operators.hpp"
-#include "../evaluador_simple.hpp"
+// evaluador_simple.hpp no se entregó: solo se incluye al compilar con -DEVAL_SIMPLE.
 #if defined(EVAL_SIMPLE)
+#include "../evaluador_simple.hpp"
 #define EVAL_MSE(t, ds, cota) mse_simple(t, ds)
 #elif defined(EVAL_REF)
 #define EVAL_MSE(t, ds, cota) mse_ref(t, ds)

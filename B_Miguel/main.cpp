@@ -12,7 +12,9 @@ static void usage() {
         "  gp run <dataset.csv> [--pop N] [--depth D] [--gens G] [--time S] [--seed K] [--quiet]\n"
         "         [--profile] [--no-cutoff] [--no-cache] [--cache-bits B] [--no-comm]\n"
         "  gp bench-cross [--depth D | --all] [--trees N] [--seed K]\n"
-        "  gp bench-gp <dataset.csv> [--pop N] [--gens G] [--seed K]   (profundidades 7, 9, 12)\n");
+        "  gp bench-gp <dataset.csv> [--pop N] [--gens G] [--seed K]   (profundidades 7, 9, 12)\n"
+        "  gp dump <dataset.csv> [--count N] [--max-depth D] [--seed K] [--out ARCHIVO.csv]\n"
+        "         (verificacion cruzada: CSV id,depth,size,mse,expression)\n");
 }
 
 // ---- lectura y validación de argumentos --------------------------------------
@@ -67,6 +69,32 @@ static bool flag(int argc, char** argv, const char* name) {
     for (int i = 0; i < argc; ++i)
         if (!std::strcmp(argv[i], name)) return true;
     return false;
+}
+
+// ---- exportación para la verificación cruzada (formato común del equipo) ----
+// Igual que gp::expression, pero cada constante se imprime con el mínimo de
+// dígitos que permite releerla EXACTAMENTE (expression() usa %.6g y pierde
+// precisión, lo que impediría que otra implementación reproduzca el MSE).
+static void exact_const(double v, std::string& s) {
+    char buf[40];
+    for (int prec = 1; prec <= 17; ++prec) {
+        std::snprintf(buf, sizeof buf, "%.*g", prec, v);
+        if (std::strtod(buf, nullptr) == v) break;
+    }
+    s += buf;
+}
+static void expression_exact(const gp::Node* n, std::string& s) {
+    switch (n->kind) {
+        case gp::VAR: s += 'x'; s += std::to_string(n->index + 1); break;
+        case gp::CONST: exact_const(n->value, s); break;
+        case gp::SQRT: s += "sqrt("; expression_exact(n->left, s); s += ')'; break;
+        default: {
+            static const char OPS[] = {'?', '?', '+', '-', '*', '/'};
+            s += '('; expression_exact(n->left, s);
+            s += ' '; s += OPS[n->kind]; s += ' ';
+            expression_exact(n->right, s); s += ')';
+        }
+    }
 }
 
 int main(int argc, char** argv) {
@@ -162,6 +190,43 @@ int main(int argc, char** argv) {
                         r.total_nodes);
             std::fflush(stdout);
         }
+        return 0;
+    }
+
+    if (cmd == "dump") {
+        if (argc < 3) {
+            usage();
+            return 1;
+        }
+        gp::Dataset ds;
+        if (!gp::load_csv(argv[2], ds)) {
+            std::fprintf(stderr, "No se pudo leer el dataset: %s\n", argv[2]);
+            return 1;
+        }
+        const int count = (int)int_opt(argc, argv, "--count", 500, 1, 10000000);
+        const int maxd = (int)int_opt(argc, argv, "--max-depth", 6, 1, 20);
+        gp::Rng rng((uint64_t)int_opt(argc, argv, "--seed", 1, 0, LLONG_MAX));
+        const char* out = opt(argc, argv, "--out");
+        if (!out) out = "dump_B.csv";
+        FILE* f = std::fopen(out, "w");
+        if (!f) {
+            std::fprintf(stderr, "No se pudo escribir %s\n", out);
+            return 1;
+        }
+        std::fprintf(f, "id,depth,size,mse,expression\n");
+        for (int i = 0; i < count; ++i) {
+            // Mitad full y mitad grow_random, profundidades 1..maxd (como A y C).
+            const int d = 1 + i % maxd;
+            gp::Node* t = (i % 2 == 0) ? gp::grow_full(rng, d, ds.d) : gp::grow_random(rng, d, ds.d);
+            std::string e;
+            expression_exact(t, e);
+            // El MSE es el del evaluador rápido, el mismo que usa el GP.
+            std::fprintf(f, "%d,%d,%zu,%.17g,\"%s\"\n", i, gp::depth_of(t), gp::size_of(t),
+                         gp::mse(t, ds), e.c_str());
+            gp::free_tree(t);
+        }
+        std::fclose(f);
+        std::printf("escrito %s (%d arboles)\n", out, count);
         return 0;
     }
 

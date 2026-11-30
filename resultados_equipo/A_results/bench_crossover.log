@@ -1,0 +1,8 @@
+Benchmark de cruza: 10000 árboles completos por profundidad, 5 repeticiones, 2 variables
+ depth  nodos/árbol    gen (s)     cruzas (s)    ± std (s)     µs por cruza
+     7        135.9      0.131         0.0775       0.0123           15.508
+     9        443.6      0.354         0.2721       0.0414           54.419
+    10        797.2      0.718         0.5515       0.0618          110.306
+    12       2596.0      2.545         1.6073       0.1321          321.456
+    15      15099.6     17.681         9.9431       1.0830         1988.618
+Resultados guardados en results/bench_crossover.csv

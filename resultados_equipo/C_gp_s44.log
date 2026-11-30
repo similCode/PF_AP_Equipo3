@@ -1,0 +1,5 @@
+Benchmark GP completo: N=5000 generaciones=50 inicialización 100% full, cruce/mutación 50/50, datos=/home/leo/integracion/docs/dataset3a.csv
+profundidad  7: tiempo =    9.813 s   mejor MSE = 2.8737242513e-01   (prof. 7, nodos 36)
+profundidad  9: tiempo =   32.516 s   mejor MSE = 2.3014063407e-01   (prof. 9, nodos 124)
+profundidad 12: tiempo =  112.839 s   mejor MSE = 3.0528645166e-01   (prof. 11, nodos 136)
+escrito /home/leo/integracion/resultados_equipo/C_gp_s44.csv

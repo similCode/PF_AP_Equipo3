@@ -1,0 +1,153 @@
+mason prereqs : Prerequisites have been installed
+mason update  : Skipping registry update since no dependency found in manifest file
+mason update  : Installing prerequisites
+mason prereqs : Prerequisites have been installed
+Skipping Build... No changes to project
+== Parte 4-B: benchmark de cruza (10,000 árboles; profundidades 7, 9, 10, 12, 15)
+Benchmark de cruza: 10000 árboles completos por profundidad, 5 repeticiones, 2 variables
+ depth  nodos/árbol    gen (s)     cruzas (s)    ± std (s)     µs por cruza
+     7        135.9      0.131         0.0775       0.0123           15.508
+     9        443.6      0.354         0.2721       0.0414           54.419
+    10        797.2      0.718         0.5515       0.0618          110.306
+    12       2596.0      2.545         1.6073       0.1321          321.456
+    15      15099.6     17.681         9.9431       1.0830         1988.618
+Resultados guardados en results/bench_crossover.csv
+== Parte 4-C: benchmark del GP completo (N=5000, full, 50/50; profundidades 7, 9, 12)
+Dataset docs/dataset3a.csv: 961 ejemplos, 2 variable(s)
+
+=== GP: profundidad máxima 7, repetición 1 (semilla 42) ===
+gen    0  best 5.3415813773e-01  median 1.253343e+26  avgSize    135.8  bestSize   132  t     0.50s
+gen    5  best 4.7364063051e-01  median 5.415089e-01  avgSize    133.6  bestSize     1  t     2.82s
+gen   10  best 4.6573140159e-01  median 5.310390e-01  avgSize    117.5  bestSize     1  t     5.11s
+gen   15  best 3.9480558320e-01  median 4.995960e-01  avgSize     81.2  bestSize    49  t     6.91s
+gen   20  best 3.6663824779e-01  median 4.659491e-01  avgSize     31.5  bestSize    43  t     7.97s
+gen   25  best 2.8937328863e-01  median 4.008910e-01  avgSize     46.9  bestSize    31  t     8.98s
+gen   30  best 2.8768619021e-01  median 3.666382e-01  avgSize     45.1  bestSize    31  t     9.60s
+gen   35  best 2.4388561313e-01  median 3.357147e-01  avgSize     45.0  bestSize    43  t    10.38s
+gen   40  best 2.2066526074e-01  median 3.044165e-01  avgSize     43.0  bestSize    49  t    11.26s
+gen   45  best 1.4650301796e-01  median 2.757333e-01  avgSize     41.2  bestSize    28  t    12.03s
+gen   50  best 1.4128978271e-01  median 2.524095e-01  avgSize     41.5  bestSize    31  t    12.75s
+tiempo 12.7548 s   mejor MSE 0.14129
+
+=== GP: profundidad máxima 7, repetición 2 (semilla 43) ===
+gen    0  best 5.1462751950e-01  median 1.046507e+26  avgSize    136.1  bestSize   113  t     0.42s
+gen    5  best 4.7056659379e-01  median 5.415089e-01  avgSize    138.2  bestSize     1  t     2.73s
+gen   10  best 3.9229355252e-01  median 5.142004e-01  avgSize    114.3  bestSize   188  t     4.94s
+gen   15  best 3.9218424819e-01  median 4.672791e-01  avgSize    152.2  bestSize   189  t     7.26s
+gen   20  best 3.8547215153e-01  median 3.933367e-01  avgSize    175.0  bestSize   106  t    10.32s
+gen   25  best 3.8097298538e-01  median 3.912657e-01  avgSize    179.4  bestSize   105  t    13.70s
+gen   30  best 3.6249612224e-01  median 3.864587e-01  avgSize    156.9  bestSize    59  t    18.30s
+gen   35  best 3.4382250589e-01  median 3.774601e-01  avgSize    156.3  bestSize    59  t    20.77s
+gen   40  best 3.4374927946e-01  median 3.635659e-01  avgSize    153.3  bestSize    57  t    23.64s
+gen   45  best 3.3504030050e-01  median 3.591237e-01  avgSize     95.0  bestSize    50  t    25.37s
+gen   50  best 3.3011275592e-01  median 3.449064e-01  avgSize     55.8  bestSize    57  t    26.50s
+tiempo 26.5072 s   mejor MSE 0.330113
+
+=== GP: profundidad máxima 7, repetición 3 (semilla 44) ===
+gen    0  best 5.0565259597e-01  median 1.080067e+26  avgSize    136.1  bestSize   164  t     0.43s
+gen    5  best 4.6648604343e-01  median 5.415089e-01  avgSize    124.3  bestSize     1  t     2.34s
+gen   10  best 4.4075665819e-01  median 5.013121e-01  avgSize    146.6  bestSize   143  t     4.52s
+gen   15  best 4.2568229370e-01  median 4.765397e-01  avgSize    144.5  bestSize   139  t     7.36s
+gen   20  best 4.0133833020e-01  median 4.333274e-01  avgSize    141.2  bestSize   126  t     9.99s
+gen   25  best 3.8883715382e-01  median 4.135469e-01  avgSize    139.9  bestSize   148  t    12.14s
+gen   30  best 3.8635301541e-01  median 3.982211e-01  avgSize    132.3  bestSize   131  t    14.60s
+gen   35  best 3.7466348639e-01  median 3.888372e-01  avgSize    139.8  bestSize   124  t    16.92s
+gen   40  best 3.7389842829e-01  median 3.841410e-01  avgSize    129.2  bestSize   111  t    18.95s
+gen   45  best 3.7063681687e-01  median 3.746635e-01  avgSize    119.3  bestSize   136  t    21.02s
+gen   50  best 3.6346976877e-01  median 3.739545e-01  avgSize    115.6  bestSize   127  t    24.72s
+tiempo 24.7244 s   mejor MSE 0.36347
+
+=== GP: profundidad máxima 9, repetición 1 (semilla 42) ===
+gen    0  best 5.3868339845e-01  median 7.575553e+45  avgSize    447.0  bestSize   591  t     1.48s
+gen    5  best 4.6891643678e-01  median 5.415040e-01  avgSize    381.7  bestSize     8  t     7.77s
+gen   10  best 4.6891643678e-01  median 5.376336e-01  avgSize    294.6  bestSize     8  t    13.60s
+gen   15  best 4.6575824360e-01  median 5.154882e-01  avgSize    363.0  bestSize     3  t    18.21s
+gen   20  best 4.6503568069e-01  median 4.689164e-01  avgSize     31.8  bestSize    11  t    22.50s
+gen   25  best 4.5665054955e-01  median 4.689164e-01  avgSize     30.9  bestSize    15  t    23.14s
+gen   30  best 4.3821786023e-01  median 4.657093e-01  avgSize     38.1  bestSize    15  t    23.90s
+gen   35  best 4.2451504205e-01  median 4.611999e-01  avgSize     41.8  bestSize    52  t    24.70s
+gen   40  best 3.9680829363e-01  median 4.439771e-01  avgSize     40.6  bestSize    63  t    25.44s
+gen   45  best 3.5941325452e-01  median 4.258512e-01  avgSize     58.9  bestSize    74  t    26.49s
+gen   50  best 3.3612480236e-01  median 3.952647e-01  avgSize     66.9  bestSize    54  t    27.63s
+tiempo 27.6377 s   mejor MSE 0.336125
+
+=== GP: profundidad máxima 9, repetición 2 (semilla 43) ===
+gen    0  best 5.3426047260e-01  median 2.990184e+46  avgSize    445.9  bestSize   466  t     1.33s
+gen    5  best 4.6632420062e-01  median 5.415088e-01  avgSize    448.8  bestSize     1  t     9.62s
+gen   10  best 4.6632420062e-01  median 5.296486e-01  avgSize    478.1  bestSize     1  t    16.58s
+gen   15  best 4.6620702310e-01  median 4.910656e-01  avgSize    529.7  bestSize     1  t    25.48s
+gen   20  best 4.6620702310e-01  median 4.854239e-01  avgSize    527.1  bestSize     1  t    34.36s
+gen   25  best 4.6620702310e-01  median 4.818065e-01  avgSize    455.3  bestSize     1  t    44.45s
+gen   30  best 4.5966551637e-01  median 4.709729e-01  avgSize    491.5  bestSize    31  t    50.51s
+gen   35  best 4.5340458589e-01  median 4.657441e-01  avgSize    115.8  bestSize    31  t    55.85s
+gen   40  best 4.4339698471e-01  median 4.614436e-01  avgSize    414.6  bestSize    29  t    61.58s
+gen   45  best 4.3047830362e-01  median 4.566359e-01  avgSize    160.4  bestSize    30  t    66.40s
+gen   50  best 4.0974320960e-01  median 4.485950e-01  avgSize    101.5  bestSize    27  t    68.50s
+tiempo 68.5017 s   mejor MSE 0.409743
+
+=== GP: profundidad máxima 9, repetición 3 (semilla 44) ===
+gen    0  best 5.3625191622e-01  median 1.028162e+45  avgSize    445.4  bestSize   365  t     1.24s
+gen    5  best 4.8683750367e-01  median 5.415064e-01  avgSize    419.1  bestSize     1  t     9.81s
+gen   10  best 4.8683750367e-01  median 5.360023e-01  avgSize    349.9  bestSize     1  t    16.17s
+gen   15  best 4.7388605059e-01  median 5.089198e-01  avgSize    511.9  bestSize     1  t    23.02s
+gen   20  best 4.6087543587e-01  median 4.965278e-01  avgSize    413.7  bestSize   408  t    31.81s
+gen   25  best 4.4483209200e-01  median 4.726236e-01  avgSize    327.8  bestSize   490  t    40.04s
+gen   30  best 4.3005091794e-01  median 4.525562e-01  avgSize    408.7  bestSize   374  t    46.12s
+gen   35  best 4.1662320546e-01  median 4.397182e-01  avgSize    438.7  bestSize   372  t    52.94s
+gen   40  best 4.0785445211e-01  median 4.288506e-01  avgSize    389.5  bestSize   373  t    59.58s
+gen   45  best 3.9571371750e-01  median 4.177411e-01  avgSize    384.0  bestSize   373  t    65.85s
+gen   50  best 3.9203729446e-01  median 4.071626e-01  avgSize    374.4  bestSize   369  t    73.36s
+tiempo 73.3805 s   mejor MSE 0.392037
+
+=== GP: profundidad máxima 12, repetición 1 (semilla 42) ===
+gen    0  best 5.3388945278e-01  median 2.886966e+72  avgSize   2625.9  bestSize  3011  t     8.02s
+gen    5  best 5.2247096227e-01  median 5.413874e-01  avgSize   2310.5  bestSize  3012  t    47.08s
+gen   10  best 5.1357006185e-01  median 5.321496e-01  avgSize   2695.9  bestSize  3011  t    92.59s
+gen   15  best 4.9765891244e-01  median 5.177521e-01  avgSize   2952.6  bestSize     1  t   139.91s
+gen   20  best 4.6930566300e-01  median 5.093235e-01  avgSize   3003.7  bestSize     1  t   190.48s
+gen   25  best 4.6930566300e-01  median 5.036561e-01  avgSize   2977.5  bestSize     1  t   242.03s
+gen   30  best 4.6930566300e-01  median 4.975417e-01  avgSize   2979.7  bestSize     1  t   292.16s
+gen   35  best 4.6930566300e-01  median 4.931782e-01  avgSize   2979.5  bestSize     1  t   343.81s
+gen   40  best 4.6930566300e-01  median 4.902956e-01  avgSize   2967.8  bestSize     1  t   395.75s
+gen   45  best 4.6900960358e-01  median 4.863126e-01  avgSize   2984.0  bestSize  2982  t   448.52s
+gen   50  best 4.6614759941e-01  median 4.746958e-01  avgSize   3000.5  bestSize  2980  t   501.12s
+tiempo 501.239 s   mejor MSE 0.466148
+
+=== GP: profundidad máxima 12, repetición 2 (semilla 43) ===
+gen    0  best 5.3887555852e-01  median 2.118989e+71  avgSize   2584.6  bestSize   648  t     9.84s
+gen    5  best 5.1203868855e-01  median 5.415085e-01  avgSize   2297.2  bestSize     1  t    48.95s
+gen   10  best 4.6572729691e-01  median 5.330959e-01  avgSize   1397.9  bestSize     1  t    74.41s
+gen   15  best 4.6572729691e-01  median 5.248608e-01  avgSize   3638.2  bestSize     1  t   127.44s
+gen   20  best 4.6572729691e-01  median 5.144353e-01  avgSize   3602.1  bestSize     1  t   188.73s
+gen   25  best 4.6168569844e-01  median 5.102374e-01  avgSize   3589.6  bestSize     5  t   249.32s
+gen   30  best 4.0940640519e-01  median 5.062885e-01  avgSize   3265.8  bestSize    15  t   310.27s
+gen   35  best 3.8659812917e-01  median 4.669450e-01  avgSize     48.1  bestSize    29  t   331.56s
+gen   40  best 3.5911328997e-01  median 4.163695e-01  avgSize     51.2  bestSize    29  t   332.42s
+gen   45  best 3.0134844948e-01  median 3.889067e-01  avgSize     60.8  bestSize    75  t   333.48s
+gen   50  best 2.8081272149e-01  median 3.496004e-01  avgSize     79.3  bestSize   102  t   334.68s
+tiempo 334.689 s   mejor MSE 0.280813
+
+=== GP: profundidad máxima 12, repetición 3 (semilla 44) ===
+gen    0  best 5.4021769545e-01  median 2.049245e+71  avgSize   2596.8  bestSize  1515  t     9.72s
+gen    5  best 5.3748436371e-01  median 5.414240e-01  avgSize   2382.4  bestSize  3188  t    52.44s
+gen   10  best 5.2725858715e-01  median 5.381459e-01  avgSize   2749.1  bestSize  3064  t   106.24s
+gen   15  best 5.1532212779e-01  median 5.311426e-01  avgSize   2824.1  bestSize  3232  t   158.32s
+gen   20  best 5.1285566529e-01  median 5.217130e-01  avgSize   3211.0  bestSize  3152  t   215.66s
+gen   25  best 4.9264575844e-01  median 5.146516e-01  avgSize   3212.1  bestSize  3224  t   269.91s
+gen   30  best 4.8998478385e-01  median 4.932477e-01  avgSize   3216.0  bestSize  3239  t   325.75s
+gen   35  best 4.8648281795e-01  median 4.903825e-01  avgSize   3229.4  bestSize  3239  t   381.09s
+gen   40  best 4.8101204332e-01  median 4.873653e-01  avgSize   3211.0  bestSize     1  t   437.11s
+gen   45  best 4.7930545311e-01  median 4.851905e-01  avgSize   3219.4  bestSize  3224  t   496.13s
+gen   50  best 4.7657420137e-01  median 4.834551e-01  avgSize   3219.2  bestSize  3217  t   549.39s
+tiempo 549.489 s   mejor MSE 0.476574
+
+Resumen (3 repetición(es), población 5000, 50 generaciones):
+ max_depth     tiempo (s)        ± std        mejor MSE          ± std
+         7         21.329        7.479     2.782908e-01      1.198e-01
+         9         56.507       25.120     3.793018e-01      3.843e-02
+        12        461.806      112.699     4.078448e-01      1.101e-01
+Resultados guardados en results/bench_gp.csv
+== Verificación cruzada contra el oráculo en Python
+500 árboles guardados en results/dump_trees.csv
+500 árboles verificados: 316 MSE idénticos, 184 dentro de rtol=1e-09 (máx. error relativo 3.85e-16), 0 con diferencias
+9 árboles verificados: 6 MSE idénticos, 3 dentro de rtol=1e-09 (máx. error relativo 1.96e-16), 0 con diferencias
